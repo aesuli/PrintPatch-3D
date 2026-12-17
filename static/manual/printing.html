@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Files &amp; printing · PrintPatch 3D manual</title>
+  <script src="manual.js"></script>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="manual.css" />
+</head>
+<body>
+  <header class="topbar manual-top">
+    <a class="brand" href="index.html">
+      <span class="logo" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 17l6-4 4 3 8-6"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg></span>
+      <span class="brand-name">PrintPatch 3D · Manual</span>
+    </a>
+    <a class="back" href="/">← Back to the app</a>
+  </header>
+  <div class="manual-layout">
+    <nav class="manual-nav" id="manual-nav" aria-label="Manual"></nav>
+    <main class="manual-main">
+      <h1>Files &amp; printing</h1>
+      <p class="lead">What the downloaded file contains, how to print it in one or several colours, and what to
+        do when something goes wrong.</p>
+
+      <h2 id="formats">Formats</h2>
+      <table>
+        <thead><tr><th>Format</th><th>Contains</th><th>Use it for</th></tr></thead>
+        <tbody>
+          <tr><td><b>3MF</b></td><td>Each part (terrain, roads, water, buildings, …) as a separate object with its colour,
+            and its filament slot for OrcaSlicer and Bambu Studio.</td>
+            <td>Multi-colour printing, and in general: the best choice for modern slicers.</td></tr>
+          <tr><td><b>STL</b></td><td>One mesh, no colours.</td><td>Single-colour prints and older tools.</td></tr>
+          <tr><td><b>OBJ</b></td><td>The mesh with one material (colour) per part.</td><td>Rendering and other 3D software.</td></tr>
+        </tbody>
+      </table>
+      <p>All are in millimetres, at the printed size. Another format of the same
+        model, from <span class="ui">Also download as</span>, takes seconds because the model is reused.</p>
+
+      <h2 id="colours">Colours and filaments</h2>
+      <p>With <a href="settings.html#set-output-assembly_mode">Parts</a> set to <b>Separate parts</b> (the default),
+        the model is made of parts that fit together without overlapping. In 3MF they are separate objects
+        assembled in place:</p>
+      <table>
+        <tbody>
+          <tr><td><b>terrain</b></td><td>The ground and the base under it.</td></tr>
+          <tr><td><b>road</b>, <b>sidewalk</b>, <b>railway</b></td><td>The recessed transport surfaces.</td></tr>
+          <tr><td><b>bridge</b></td><td>Bridge decks, piers and abutments.</td></tr>
+          <tr><td><b>water</b></td><td>Sea, lakes and rivers.</td></tr>
+          <tr><td><b>building</b>, <b>wall</b>, <b>structure</b></td><td>Buildings and landmarks; walls, fences and hedges;
+            piers and other water-side structures.</td></tr>
+          <tr><td><b>frame</b>, <b>label</b></td><td>The frame and its band; the embossed labels.</td></tr>
+          <tr><td>land-cover materials</td><td>One part per <a href="settings.html#landcover">material</a> in use.</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><b>Several filaments</b> (AMS, multi-extruder or tool changer): in
+          <a href="settings.html#filaments">Filaments</a> set the number of filament slots, then a slot per part;
+          land-cover materials take theirs in <a href="settings.html#landcover">Land cover</a>.
+          OrcaSlicer and Bambu Studio read them from the 3MF, so the parts arrive already assigned. Default leaves the
+          choice to the slicer.</li>
+        <li><b>One filament</b>: print the parts together as one object; colours are only for the preview. To print
+          parts separately and fit them together afterwards, turn on the
+          <a href="settings.html#set-output-assembly_gap_enabled">assembly gap</a> so they have clearance.</li>
+        <li><b>Resin</b>: choose <b>One merged solid</b> (the Resin profile does), so the slicer gets one watertight
+          body.</li>
+      </ul>
+      <p><a href="settings.html#set-output-part_colors">Part colours</a> are the display colours written to 3MF and
+        OBJ, and used by the 3D view.</p>
+
+      <h2 id="tiles">Tiles</h2>
+      <p>When the model is larger than the bed and <a href="settings.html#tiling">splitting</a> is on, the download is
+        a zip with:</p>
+      <ul>
+        <li>one file per tile, <code>tile_A1</code>, <code>tile_B1</code>, …: columns A, B, … run west to east, rows
+          1, 2, … north to south, as seen from above with north up;</li>
+        <li><code>pins</code>, the alignment pins to print alongside, when the tiles join with pins;</li>
+        <li><code>README.txt</code>, the tile layout and how to assemble them.</li>
+      </ul>
+      <p>Print every tile with its underside on the bed. Flat joints are glued edge to edge; pins go into the
+        matching holes of neighbouring tiles; dovetail tabs slide into the slots of the east or north neighbour. The
+        clearances in <a href="settings.html#tiling">Tiles</a> set how tight the fit is: raise them if parts do not
+        go together, lower them if they are loose.</p>
+      <p>A tile seam bends around buildings and other objects close to it, so they stay whole on one tile; larger
+        objects are cut straight.</p>
+
+      <h2 id="base">Frame, labels and base</h2>
+      <ul>
+        <li>A <a href="settings.html#labels">frame</a> borders the model at base height; the labels stand on a band
+          along the bottom edge (along the frame of round and hexagonal patches). The printed title is the one in the
+          <a href="map.html#area">Area</a> step, or the patch name.</li>
+        <li>The <a href="settings.html#base">base</a> is the solid under the lowest ground, its
+          <a href="settings.html#set-base-thickness_mm">thickness</a> in mm. A bottom chamfer offsets the first-layer
+          squish. A hollow base saves material on resin printers; add vents so it drains.</li>
+      </ul>
+
+      <h2 id="small-details">Details too small to print</h2>
+      <p>At 1:5 000 a 2 m footpath is 0.4 mm wide: one nozzle width. The settings dialog warns about values that
+        print below the printer's minimums, and <a href="settings.html#generalisation">Generalisation</a> decides
+        what happens to thin roads, railways, rivers and walls: keep them, widen them, or leave them out. Recesses
+        thinner than one layer do not show. On large areas, consider a profile with fewer layers, a lower
+        <a href="map.html#model">Detail</a>, or a larger scale.</p>
+
+      <h2 id="troubleshooting">Troubleshooting</h2>
+      <h3 id="no-region">“Add a region first”</h3>
+      <p>No region is ready yet. Download one on the <a href="regions.html">Regions</a> page. Terrain-only patches
+        work as soon as its elevation tiles are in; the other features follow when processing ends.</p>
+      <h3 id="outside">Part of the patch is outside your regions</h3>
+      <p>Features are missing there; the terrain may still be present. Add the neighbouring region.</p>
+      <h3 id="very-long">“This will take very long”</h3>
+      <p>The estimate counts the features in the patch. Most time usually goes to the many small features of a large
+        area: buildings, paths, streams. Turn off the layers you do not need, choose Terrain Only or Topographic Relief,
+        or lower the detail. The estimate is rough: often within a factor of two.</p>
+      <h3 id="generation-failed">Generation failed</h3>
+      <p>The message says what went wrong. A failure in the data (a region still processing, a patch outside every
+        region) shows the same way; check the Regions page.</p>
+      <p><b>Merged solid failed validation</b>: with <b>One merged solid</b>, the union of the parts was not a single
+        clean solid. The card links to <a href="settings.html#output">Output &amp; assembly</a>: try
+        <b>Separate parts</b>, or a lower detail.</p>
+      <h3 id="geometry-errors">Geometry errors in the result</h3>
+      <p>Some features could not be built: they were <b>left out</b>, or <b>built a simpler way</b>. The list names
+        the stage (buildings, bridges, …) and the OSM feature, so you can look it up on openstreetmap.org. A few in a
+        large patch are usually invisible on the print; many in one stage usually point at unusual mapping there.</p>
+      <h3 id="not-watertight">The mesh check is not “watertight”</h3>
+      <p>With separate parts, the check counts the parts instead; that is expected, and slicers print them together.
+        With one merged solid it should say watertight.</p>
+      <h3 id="exact-gone">“No longer cached”</h3>
+      <p>The exact 3D view reads the model from the server's cache, which is cleared over time or from the Regions
+        page. Generate it again.</p>
+      <h3 id="server">“Server unreachable”</h3>
+      <p>The page lost the PrintPatch server. Check that it is running, then reload the page.</p>
+    </main>
+  </div>
+</body>
+</html>

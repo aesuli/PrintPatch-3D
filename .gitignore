@@ -1,0 +1,23 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Runtime data (DEM cache, downloads, SQLite cache)
+data/
+
+# Local logs
+server.log
+server.err.log
+*.log
+
+# OS / editor
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
+
+# Local Compose configuration
+.env

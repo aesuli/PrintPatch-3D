@@ -1,0 +1,130 @@
+[
+ {
+  "name": "Mount Fuji",
+  "title": "Mount Fuji",
+  "scale_denominator": 250000,
+  "lod": "low",
+  "patch": {
+   "center": {
+    "lon": 138.79622,
+    "lat": 35.26876
+   },
+   "width_m": 45724,
+   "height_m": 58825,
+   "rotation_deg": 0,
+   "shape": "rectangle"
+  }
+ },
+ {
+  "name": "Siena, Piazza del Campo",
+  "title": "Siena",
+  "scale_denominator": 2000,
+  "lod": "high",
+  "patch": {
+   "center": {
+    "lon": 11.33175,
+    "lat": 43.31845
+   },
+   "width_m": 400,
+   "height_m": 300,
+   "rotation_deg": 0,
+   "shape": "rectangle"
+  }
+ },
+ {
+  "name": "Pisa, Piazza dei Miracoli",
+  "title": "Pisa",
+  "scale_denominator": 3000,
+  "lod": "high",
+  "patch": {
+   "center": {
+    "lon": 10.40104,
+    "lat": 43.71626
+   },
+   "width_m": 600,
+   "height_m": 600,
+   "rotation_deg": 0,
+   "shape": "circle"
+  }
+ },
+ {
+  "name": "Portoferraio",
+  "title": "Portoferraio",
+  "scale_denominator": 5000,
+  "lod": "high",
+  "patch": {
+   "center": {
+    "lon": 10.3308507401007,
+    "lat": 42.814861035772026
+   },
+   "width_m": 791.3962732378856,
+   "height_m": 834.0463702059558,
+   "rotation_deg": 0,
+   "shape": "rectangle"
+  }
+ },
+ {
+  "name": "Mugello Circuit",
+  "title": "Autodromo del Mugello",
+  "scale_denominator": 8000,
+  "lod": "high",
+  "patch": {
+   "center": {
+    "lon": 11.3716,
+    "lat": 43.9974
+   },
+   "width_m": 1500,
+   "height_m": 1900,
+   "rotation_deg": 0,
+   "shape": "rectangle"
+  }
+ },
+ {
+  "name": "Imola Circuit",
+  "title": "Autodromo Enzo e Dino Ferrari",
+  "scale_denominator": 8000,
+  "lod": "high",
+  "patch": {
+   "center": {
+    "lon": 11.716,
+    "lat": 44.341
+   },
+   "width_m": 2000,
+   "height_m": 1500,
+   "rotation_deg": 0,
+   "shape": "rectangle"
+  }
+ },
+ {
+  "name": "London, Piccadilly Circus",
+  "title": "Piccadilly Circus",
+  "scale_denominator": 2000,
+  "lod": "high",
+  "patch": {
+   "center": {
+    "lon": -0.13427,
+    "lat": 51.50999
+   },
+   "width_m": 400,
+   "height_m": 300,
+   "rotation_deg": 0,
+   "shape": "rectangle"
+  }
+ },
+ {
+  "name": "New York, Times Square",
+  "title": "Times Square",
+  "scale_denominator": 2000,
+  "lod": "high",
+  "patch": {
+   "center": {
+    "lon": -73.9855,
+    "lat": 40.758
+   },
+   "width_m": 450,
+   "height_m": 450,
+   "rotation_deg": 0,
+   "shape": "rectangle"
+  }
+ }
+]

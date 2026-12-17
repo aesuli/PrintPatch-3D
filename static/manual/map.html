@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The map screen · PrintPatch 3D manual</title>
+  <script src="manual.js"></script>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="manual.css" />
+</head>
+<body>
+  <header class="topbar manual-top">
+    <a class="brand" href="index.html">
+      <span class="logo" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 17l6-4 4 3 8-6"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg></span>
+      <span class="brand-name">PrintPatch 3D · Manual</span>
+    </a>
+    <a class="back" href="/">← Back to the app</a>
+  </header>
+  <div class="manual-layout">
+    <nav class="manual-nav" id="manual-nav" aria-label="Manual"></nav>
+    <main class="manual-main">
+      <h1>The map screen</h1>
+      <p class="lead">Where a model is made: choose the area on the map, then work down the steps on the right.
+        The file is generated and downloaded from the bottom of the sidebar.</p>
+
+      <h2 id="top-bar">Top bar</h2>
+      <ul>
+        <li><span class="ui">Map</span> and <span class="ui">Regions</span> switch between this screen and the
+          <a href="regions.html">Regions</a> page.</li>
+        <li><span class="ui">Manual</span> opens this manual in a panel over the app; the <span class="ui">?</span>
+          beside a step, and <span class="ui">Help</span> in a settings section, open it at the part about it.
+          × or <kbd>Esc</kbd> closes it and leaves the app as it was; <span class="ui">Open in new tab</span> moves
+          the page to a browser tab of its own.</li>
+        <li>The three theme buttons choose light, the system's setting, or dark.</li>
+        <li>While a region downloads or is processed, a pill shows its progress; a red pill counts regions that
+          failed. Click either to open Regions.</li>
+      </ul>
+
+      <h2 id="map">The map</h2>
+      <figure>
+        <img src="img/map-patch.png" alt="A rectangular patch on the map with corner handles and a round rotation handle" />
+        <figcaption>A patch: drag a corner to resize it, the round handle to rotate it, inside it to move it.</figcaption>
+      </figure>
+      <p>The base map shows where you are; thin outlines mark the regions you have downloaded. A patch can be built
+        only inside them.</p>
+
+      <h3 id="tools">Navigate and Draw patch</h3>
+      <p>The two buttons at the top left of the map:</p>
+      <ul>
+        <li><span class="ui">Navigate</span> (<kbd>H</kbd>): drag to pan, scroll to zoom. Dragging inside the patch
+          moves it, keeping its size in metres; dragging a corner resizes it; the round handle above it rotates it.</li>
+        <li><span class="ui">Draw patch</span> (<kbd>R</kbd>): drag a rectangle to make a new patch.
+          <kbd>Esc</kbd> cancels. In Navigate you can also hold <kbd>Shift</kbd> and drag.</li>
+      </ul>
+      <p>While a model is generated the patch is locked.</p>
+
+      <h3 id="search">Searching a place</h3>
+      <p>The search box (<kbd>/</kbd> to jump to it) finds places by name in the regions you have downloaded: towns,
+        streets, landmarks. Names equal to what you typed come first, then names starting with it, then the nearest
+        to the map centre. Typing a latitude and longitude, such as <code>51.5101, -0.1342</code>, goes straight to that
+        point. Picking a result moves the map and drops a marker; it does not move the patch.</p>
+
+      <h2 id="area">1 · Area</h2>
+      <p>The patch: which part of the world to print.</p>
+      <ul>
+        <li><span class="ui">Patch</span> lists the current selection and your saved patches. Choosing a saved patch
+          restores its area, title, scale and detail. When you change a saved patch, a strip offers
+          <span class="ui">Revert</span> and <span class="ui">Save</span>.
+          A new installation starts with a few places to try: Mount Fuji (Japan), Siena, Pisa, Portoferraio (Elba), the
+          Mugello and Imola circuits (Italy), Piccadilly Circus (Greater London) and Times Square (New York).
+          They are ordinary saved patches: rename or delete them freely. A patch outside your downloaded
+          regions needs its region on the <span class="ui">Regions</span> page first.</li>
+        <li><span class="ui">Title</span> is the text embossed on the model when the
+          <a href="settings.html#set-labels-title">Title label</a> is on. Empty uses the patch's name.</li>
+        <li><span class="ui">Centre</span> takes a latitude and longitude (press <kbd>Enter</kbd>). With no patch yet,
+          typing a centre makes one of the size below, or 1 × 1 km.</li>
+        <li><span class="ui">Size</span>: width and height in metres, from 10 m to 100 km a side.</li>
+        <li><span class="ui">Shape</span>: Rectangle, Circle or Hexagon. A circle or hexagon is the largest that fits
+          the rectangle, which stays drawn as a dashed box.</li>
+        <li><span class="ui">Rotation</span> turns the patch clockwise, in degrees. The north arrow label follows it.</li>
+      </ul>
+      <p>The line below gives the size, the diagonal and the area.</p>
+
+      <h3 id="patch-menu">The patch menu (⋯)</h3>
+      <table>
+        <tbody>
+          <tr><td class="ui">Save</td><td>Store the changes into the saved patch you are editing.</td></tr>
+          <tr><td class="ui">Save as…</td><td>Store the current patch under a new name (asks before replacing one).</td></tr>
+          <tr><td class="ui">Rename…</td><td>Rename the saved patch.</td></tr>
+          <tr><td class="ui">Import JSON… / Export JSON</td><td>Move a patch between installations, or keep a copy.</td></tr>
+          <tr><td class="ui">Clear selection</td><td>Remove the patch from the map.</td></tr>
+          <tr><td class="ui">Delete…</td><td>Delete the saved patch from the server.</td></tr>
+          <tr><td class="ui">Sort list</td><td>By name or by the date saved, either way round.</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="model">2 · Model</h2>
+      <ul>
+        <li><span class="ui">Profile</span>: the built-in profiles, then yours. Its description is shown below it.
+          The <span class="ui">⋯</span> menu saves, renames, imports, exports and deletes profiles, like the patch
+          menu; built-in profiles cannot be changed, so save your changes as a new profile.</li>
+        <li>When settings differ from the profile, a strip counts the changes and offers
+          <span class="ui">Revert</span>, <span class="ui">Save</span> (your own profiles) and
+          <span class="ui">Save as…</span>.</li>
+        <li><span class="ui">Detail</span>: High, Medium or Low. It sets the terrain grid and how much lines and
+          outlines are simplified. It follows the scale until you pick one; the caption says which, and after a
+          preview it gives the terrain grid spacing in metres.</li>
+        <li><span class="ui">Customize model…</span> opens the <a href="settings.html">model settings</a>.</li>
+      </ul>
+      <table>
+        <thead><tr><th>Built-in profile</th><th>For</th></tr></thead>
+        <tbody>
+          <tr><td><b>Default</b></td><td>A balanced map: terrain with buildings, roads, railways, water, walls and water-side structures.</td></tr>
+          <tr><td><b>Terrain Only</b></td><td>The bare ground on a finer grid: mountains and large areas.</td></tr>
+          <tr><td><b>Topographic Relief</b></td><td>Landforms with the sea and lakes, heights doubled, on a flat-bottomed base.</td></tr>
+          <tr><td><b>Hydrology and Coast</b></td><td>Terrain with the sea, rivers, lakes, piers and breakwaters.</td></tr>
+          <tr><td><b>Racetrack</b></td><td>Circuits with their land cover, water, the buildings around them, walls and fences, in a frame with the title, coordinates, scale and north arrow.</td></tr>
+          <tr><td><b>Map</b></td><td>Every feature on flat ground, without elevation: city plans, site models.</td></tr>
+          <tr><td><b>Resin</b></td><td>The Default map for an MSLA resin printer: finer minimums, one merged solid, hollow base with vents.</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="print-size">3 · Print size</h2>
+      <p>Type the <span class="ui">Scale</span> denominator, or the printed <span class="ui">Width</span> or
+        <span class="ui">Height</span> in mm: the other two follow. The line below checks the printed footprint,
+        frame and label band included, against the printer bed of the profile:</p>
+      <ul>
+        <li><b>Fits the bed</b>: it gives the bed and the base thickness.</li>
+        <li><b>Larger than the bed, with splitting on</b>: it says how many tiles and how they join. The download
+          is a zip of tiles. See <a href="printing.html#tiles">Tiles</a>.</li>
+        <li><b>Larger than the bed, splitting off</b> (shown as a warning): reduce the scale or turn on
+          <a href="settings.html#tiling">splitting</a>.</li>
+      </ul>
+
+      <h2 id="preview">4 · Preview</h2>
+      <figure>
+        <img src="img/preview.png" alt="The Preview step after a preview: feature counts as chips and a summary line" />
+        <figcaption>After a preview: what will be built, and notes on what was inferred or left out.</figcaption>
+      </figure>
+      <p>The first line estimates how long a preview and a generation will take, from the number of features in
+        the patch. When the estimate is very long, PrintPatch asks before starting and names what takes the time;
+        turning off layers you can do without (or a profile such as Terrain Only) is much faster on large areas.</p>
+      <p><span class="ui">Preview on map</span> reads the map data and the terrain for the patch and draws the
+        features on the map. Then:</p>
+      <ul>
+        <li>The chips count what will be built: buildings, roads and paths, railways, water, walls, structures,
+          land-cover areas.</li>
+        <li>The summary line counts warnings, sizes that had to be inferred (a building with no height, a road with
+          no width) and features left out. Click it for the details: <b>Notes</b>, <b>Omitted</b> (with the reason)
+          and what the map preview does not show.</li>
+        <li>The step shows <b>✓</b> while the preview matches the settings, and <b>out of date</b> after a change;
+          the button then reads <span class="ui">Update preview</span>.</li>
+      </ul>
+      <p>When part of the patch lies outside your regions, a message says how much: features there are missing.
+        Add the neighbouring region on the <a href="regions.html">Regions</a> page.</p>
+      <div class="tip"><p>Preview is not required: <span class="ui">Generate &amp; download</span> reads the data
+        itself. It is the quick way to check the area, the counts and the notes first.</p></div>
+
+      <h2 id="viewer">The 3D view</h2>
+      <figure>
+        <img src="img/viewer.png" alt="The approximate 3D model of the patch in the viewer" />
+        <figcaption>The approximate model, drawn from the preview data.</figcaption>
+      </figure>
+      <p><span class="ui">Map</span> / <span class="ui">3D</span> at the bottom of the map switches views. In 3D:</p>
+      <ul>
+        <li>Drag to orbit, right-drag (or <kbd>Shift</kbd>-drag) to pan, scroll to zoom. The button at the top right
+          resets the view.</li>
+        <li><span class="ui">Approximate</span> is drawn in the browser from the last preview. Scale, base thickness,
+          exaggeration, layers, colours, shape and title update it live; other changes mark it out of date until you
+          update the preview.</li>
+        <li><span class="ui">Exact</span> shows the mesh of the last generated file, with its triangle count. It is
+          available after <span class="ui">Generate &amp; download</span> and says when settings have changed since.</li>
+      </ul>
+
+      <h2 id="generate">Generate &amp; download</h2>
+      <p>At the bottom of the sidebar: choose <span class="ui">3MF</span>, <span class="ui">STL</span> or
+        <span class="ui">OBJ</span> (see <a href="printing.html#formats">Formats</a>), then
+        <span class="ui">Generate &amp; download</span>.</p>
+      <figure>
+        <img src="img/progress.png" alt="The progress panel: the stages of the build with a bar and the time left" />
+        <figcaption>While the model is generated: each stage, the time so far and an estimate of the time left.</figcaption>
+      </figure>
+      <p>The settings and the patch are locked while it runs; <span class="ui">Cancel</span> stops it. The file
+        downloads by itself when ready, named after the patch (or profile), its size and the scale. Reloading the page
+        does not lose it: the page follows the job again and still downloads the file.</p>
+
+      <h3 id="result">The result</h3>
+      <figure>
+        <img src="img/result.png" alt="The result card after a download: file name, size, triangles, mesh check and time" />
+        <figcaption>After a download.</figcaption>
+      </figure>
+      <ul>
+        <li><span class="ui">Download again</span> and <span class="ui">View in 3D</span> (the exact model).</li>
+        <li><b>Size</b> of the printed model in mm, <b>Triangles</b> and file size, the <b>Mesh check</b>
+          (watertight, or the number of separate parts), and how long it <b>Took</b>, with "reused" when the model
+          was already built.</li>
+        <li><b>Geometry errors</b>, when any: features that could not be built and were left out, or were built a
+          simpler way, by stage, with examples. See <a href="printing.html#troubleshooting">Troubleshooting</a>.</li>
+        <li><span class="ui">Also download as</span> the other formats: these reuse the same model and take seconds.</li>
+      </ul>
+      <p>Changing a setting or the patch clears the result, since it no longer matches.</p>
+
+      <h2 id="shortcuts">Keyboard shortcuts</h2>
+      <table>
+        <tbody>
+          <tr><td><kbd>H</kbd></td><td>Navigate</td></tr>
+          <tr><td><kbd>R</kbd></td><td>Draw patch</td></tr>
+          <tr><td><kbd>Shift</kbd> + drag</td><td>Draw a patch without changing tool</td></tr>
+          <tr><td><kbd>Esc</kbd></td><td>Cancel drawing or dragging</td></tr>
+          <tr><td><kbd>/</kbd></td><td>Search a place</td></tr>
+        </tbody>
+      </table>
+    </main>
+  </div>
+</body>
+</html>

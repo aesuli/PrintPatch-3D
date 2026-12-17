@@ -1,0 +1,43 @@
+name: printpatch
+
+services:
+  # Hands the data folders to the app's user (uid 999): the app downloads
+  # regions and DEM tiles into them.
+  data-init:
+    image: busybox
+    restart: "no"
+    volumes:
+      - ./data/printpatch:/data/printpatch
+      - ./data/dem:/data/dem
+    command: ["sh", "-c", "mkdir -p /data/printpatch /data/dem && chown -R 999:999 /data/printpatch /data/dem"]
+
+  printpatch:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${PRINTPATCH_PORT:-23543}:8000"
+    volumes:
+      - ./data/printpatch:/app/data
+      # DEM tiles are shared by every region.
+      - ./data/dem:/app/data/dem
+    environment:
+      PP_HOST: 0.0.0.0
+      PP_PORT: "8000"
+      PP_DISK_MARGIN_GB: ${PRINTPATCH_DISK_MARGIN_GB:-10}
+    depends_on:
+      data-init:
+        condition: service_completed_successfully
+    # Let interrupted region jobs save their state on stop.
+    stop_grace_period: 20s
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=8)
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Model settings · PrintPatch 3D manual</title>
+  <script src="manual.js"></script>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="manual.css" />
+  <script type="module" src="settings-ref.js"></script>
+</head>
+<body>
+  <header class="topbar manual-top">
+    <a class="brand" href="index.html">
+      <span class="logo" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 17l6-4 4 3 8-6"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg></span>
+      <span class="brand-name">PrintPatch 3D · Manual</span>
+    </a>
+    <a class="back" href="/">← Back to the app</a>
+  </header>
+  <div class="manual-layout">
+    <nav class="manual-nav" id="manual-nav" aria-label="Manual"></nav>
+    <main class="manual-main">
+      <h1>Model settings</h1>
+      <p class="lead">Every setting of a profile, section by section, as the settings dialog shows them:
+        what each does, its values, its default and when it applies.</p>
+
+      <h2 id="dialog">The settings dialog</h2>
+      <figure>
+        <img src="img/settings.png" alt="The model settings dialog on the Buildings section" />
+        <figcaption><span class="ui">Customize model…</span> in the Model step opens it.</figcaption>
+      </figure>
+      <ul>
+        <li>The sections on the left are in two groups. <span class="unit-m">The place · m</span> sets what is
+          included and real-world sizes; <span class="unit-mm">The print · mm</span> sets the model itself. See
+          <a href="index.html#place-and-print">The place and the print</a>.</li>
+        <li><span class="ui">Search settings</span> finds settings by name, help text or key across all sections.</li>
+        <li>A dot marks each value changed from the profile; the count beside a section is how many changed in it.</li>
+        <li>The third column converts at the patch's scale: a metre value shows its printed size, a relief in mm its
+          real-world size. It turns into a warning when the result is thinner than the printer's
+          <a href="#set-printer-minimum_wall_mm">minimum wall</a>, line or
+          <a href="#set-printer-minimum_relief_mm">relief</a>.</li>
+        <li>Settings that do not apply (a sidewalk width with sidewalks off) are greyed out until they do.</li>
+        <li>A table such as <i>Width by road class</i> opens with <span class="ui">Edit … values</span>.</li>
+        <li><span class="ui">Reset section</span> puts a section back to the profile's values;
+          <span class="ui">Revert all to profile</span> does it for every section.</li>
+        <li>Changes apply to the next preview and export at once. To keep them,
+          <span class="ui">Save as profile…</span>, or <span class="ui">Save</span> in the Model step for a profile
+          of your own.</li>
+      </ul>
+      <p>The key in grey beside each setting below (such as <code>terrain.grid_points</code>) is its name in an
+        exported profile JSON file.</p>
+
+      <div id="settings-reference"><p class="ref-status">Loading the settings from the PrintPatch server…</p></div>
+
+      <!-- Notes for each section of settings-layout.js LAYOUT, by section id.
+           settings-ref.js puts each above its section's settings. -->
+      <div id="section-notes" hidden>
+        <div data-notes="terrain">
+          <p>The ground comes from 1° elevation tiles (about 30 m apart). The terrain grid samples them over the
+            patch; the <a href="map.html#model">Detail</a> step and <i>Terrain grid points</i> set how finely.
+            Where elevation data smears a sharp drop over a cell or two, <b>breaklines</b> reshape it along mapped
+            cliffs, retaining walls, embankments and road or rail cuttings.</p>
+          <p>The sea is flat at the sea level. Land the data puts below it near the coast is raised to it, and
+            banks are eased down to the water.</p>
+        </div>
+        <div data-notes="landcover">
+          <p>Land cover prints mapped areas (woods, parks, fields, sand, built-up land) in their own
+            <b>materials</b>: one per filament or colour you have. Each kind of area is drawn in one material, or left
+            as plain terrain. The terrain itself takes a material too, so the most common one needs no separate part.</p>
+          <p>Areas are thin parts set into the terrain surface, as thick as
+            <a href="#set-relief-landcover_thickness_mm">Land-cover thickness</a>. Where areas overlap, the more
+            specific one wins (a garden in a park, a wood on farmland). With one filament, land cover adds nothing
+            visible: turn it off.</p>
+        </div>
+        <div data-notes="transport">
+          <p>Roads and railways are recessed into the ground (see <a href="#relief">Relief &amp; recesses</a>). A
+            road's width comes from its <code>width</code> tag, else its <code>lanes</code> times the lane width,
+            else the width of its class, else the fallback. Railway beds work the same way from <code>width</code>
+            or <code>gauge</code>.</p>
+          <p>Where roads meet, corners are rounded by the junction radius; where a way continues into a wider one,
+            the width changes gradually over the taper. Sidewalks can be drawn only where mapped as their own ways,
+            also where a road's <code>sidewalk</code> tags say so, or along every street.</p>
+        </div>
+        <div data-notes="buildings">
+          <p>A building's height comes from its <code>height</code> tag, else its <code>building:levels</code> times
+            the floor height, else the height of its type, else the fallback. Multi-part buildings are built from their
+            parts, each from its own minimum height, with roofs shaped from the <code>roof:*</code> tags.</p>
+          <p>On sloping ground buildings stand on level pads, and elevation data that is partly a surface model (the
+            "ground" rising under large buildings) can be rebuilt around them from the surrounding terrain.</p>
+        </div>
+        <div data-notes="water">
+          <p>The sea and lakes are flat, each at its own level, and recessed below the shore. Rivers and streams
+            follow a level along their course: by default one that never flows uphill, fitted to the terrain, with the
+            banks blended down to it. A waterway mapped only as a line gets the width of its type.</p>
+        </div>
+        <div data-notes="bridges">
+          <p>A bridge deck is raised to clear what passes below it, with ramps on its approaches no steeper than the
+            grades here. <b>Below bridges</b> decides how decks are held up: open, on generated piers and abutments;
+            solid on land, with road bridges filled down to the ground but left open over water and railways; solid
+            everywhere, with every road and railway bridge filled down to the ground, burying the river or track
+            below, so nothing in the model hangs in the air; or at ground level, with road bridges drawn on the
+            ground except those over water or a railway, which stay bridges.</p>
+        </div>
+        <div data-notes="tunnels">
+          <p>Tunnels are not modelled underground: their entrances are. Where a tunnel or culvert meets the surface,
+            a headwall with an opening is built into the hillside, sized from the clear heights and frames here.</p>
+        </div>
+        <div data-notes="structures">
+          <p>Piers, breakwaters, jetties, groynes and dykes, standing out of the water at their height and set into
+            it by the structure embedding of <a href="#relief">Relief &amp; recesses</a>.</p>
+        </div>
+        <div data-notes="barriers">
+          <p>Walls are drawn at their mapped size, or the heights and widths of their type. Real fences and hedges
+            are far too thin to print, so they are off by default; <b>Symbolic</b> draws them at the sizes below,
+            widened to the printer's minimum wall.</p>
+        </div>
+        <div data-notes="scale">
+          <p>The scale a new patch starts with when this profile is chosen. Each patch keeps its own scale in the
+            <a href="map.html#print-size">Print size</a> step.</p>
+        </div>
+        <div data-notes="printer">
+          <p>The printer the model is made for. Choosing a technology loads typical values for it. The
+            <b>printable minimums</b> follow from the machine unless you set them: the minimum wall is two nozzle
+            widths (FDM) or 0.4 mm (resin), and the minimum relief one layer. Features narrower than the minimum wall
+            are treated as set in <a href="#generalisation">Generalisation</a>; the settings dialog warns about values
+            that print below them.</p>
+        </div>
+        <div data-notes="filaments">
+          <p>For printers with several filaments (multi-extruder, AMS or tool changer). Set how many
+            <b>filament slots</b> the printer holds, then pick one for each part; land-cover materials pick theirs in
+            <a href="#landcover">Land cover</a>. OrcaSlicer and Bambu Studio read the slots from the 3MF, so the parts
+            arrive already assigned. <b>Default</b> leaves the choice to the slicer. Lowering the number of slots
+            moves parts on the slots removed back to Default. Resin printers have no filament slots.</p>
+        </div>
+        <div data-notes="base">
+          <p>The solid under the terrain, and how deep recessed features go into it. A fixed depth following the
+            surface saves material and print time; to the model bottom makes each feature a full-height part; a flat
+            underside makes parts that are easy to print separately.</p>
+          <p>A bottom chamfer counters the first layers spreading wider than the rest. A hollow base saves resin;
+            vents let it drain and stop it acting as a suction cup.</p>
+        </div>
+        <div data-notes="relief">
+          <p>Heights on the model. <b>Vertical exaggeration</b> multiplies the terrain and everything on it: flat
+            places need 1.5 to 3 to show their shape. The <b>recesses</b> set how far roads, rails and water sit below
+            the ground in printed millimetres, so they read at every scale; a negative value raises the surface
+            instead. Recesses thinner than one layer may not print.</p>
+        </div>
+        <div data-notes="generalisation">
+          <p>What to do with features narrower than the printer's minimum wall at this scale: keep them as mapped
+            (they may not print), widen them to the minimum, or leave them out. At small scales, thin streams and
+            ditches are dropped altogether below a chosen scale: on large areas they are the longest part of the
+            build and too thin to print.</p>
+        </div>
+        <div data-notes="labels">
+          <p>A frame around the model and a band with embossed labels: the patch title, its coordinates, a scale
+            bar or ratio, and a north arrow. Round and hexagonal patches carry the labels along the frame. The
+            bed-fit check in Print size includes the frame and the band.</p>
+        </div>
+        <div data-notes="tiling">
+          <p>A model larger than the bed can be split into tiles that each fit, downloaded together as a zip. Tiles
+            can meet with flat joints to glue, with holes for separate alignment pins, or with dovetails. Seams bend
+            around small objects so a building is not cut in two. See <a href="printing.html#tiles">Tiles</a>.</p>
+        </div>
+        <div data-notes="output">
+          <p>How the model is divided. <b>Separate parts</b> keeps each layer (terrain, roads, water, buildings, …)
+            as its own part: in 3MF each part can take its own colour and <a href="#filaments">filament</a>. <b>One merged solid</b>
+            unions everything into a single watertight body, the usual choice for resin. See
+            <a href="printing.html#colours">Colours and filaments</a>.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

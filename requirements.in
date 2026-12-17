@@ -1,0 +1,16 @@
+# Direct dependencies of the app. requirements.txt pins these and everything
+# they pull in; regenerate it as the "Dependencies" section of
+# docs/agent-start-here.md describes.
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.7
+requests>=2.32
+shapely>=2.0
+numpy>=1.26
+scipy>=1.13
+trimesh>=4.4
+# 4.0 shares fewer vertices between touching parts (road and water against
+# terrain): tests/test_terrain.py and test_water.py fail on it.
+manifold3d>=3.0,<4
+networkx>=3.0
+osmium>=4.0

@@ -1,0 +1,5 @@
+# Test tools, held to the app's pinned versions.
+-c requirements.txt
+-r requirements.in
+pytest>=8.0
+httpx>=0.27

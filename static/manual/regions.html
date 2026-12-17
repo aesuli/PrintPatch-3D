@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Regions · PrintPatch 3D manual</title>
+  <script src="manual.js"></script>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="manual.css" />
+</head>
+<body>
+  <header class="topbar manual-top">
+    <a class="brand" href="index.html">
+      <span class="logo" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 17l6-4 4 3 8-6"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg></span>
+      <span class="brand-name">PrintPatch 3D · Manual</span>
+    </a>
+    <a class="back" href="/">← Back to the app</a>
+  </header>
+  <div class="manual-layout">
+    <nav class="manual-nav" id="manual-nav" aria-label="Manual"></nav>
+    <main class="manual-main">
+      <h1>Regions</h1>
+      <p class="lead">PrintPatch builds models from data on this computer: OpenStreetMap features from the regions
+        you download, and elevation tiles for the ground under them. The Regions page manages them.</p>
+
+      <figure>
+        <img src="img/regions.png" alt="The Regions page: disk usage, your regions, the catalogue and the coverage map" />
+        <figcaption>Regions: the disk, your regions, the catalogue to add from, and the coverage map.</figcaption>
+      </figure>
+
+      <h2 id="how">How regions work</h2>
+      <p>A region is a <a href="https://download.geofabrik.de/">Geofabrik</a> extract: a country, or a state or
+        province of a large one. Adding it:</p>
+      <ol>
+        <li><b>Downloads</b> the extract, and the 1° elevation (DEM) tiles that cover it. Terrain-only patches work
+          as soon as the tiles are in.</li>
+        <li><b>Processes</b> the extract: keeps the tags PrintPatch uses, imports them into a local store and indexes
+          them. Roads, buildings and water are available when this ends.</li>
+      </ol>
+      <p>Downloads run in parallel; processing runs one region at a time. You can leave the page: progress shows in
+        the top bar. A patch can be built anywhere inside a ready region; regions next to each other cover a patch
+        that crosses their border together.</p>
+      <div class="tip"><p>Choose the smallest region that covers what you want to print: it downloads and processes
+        faster and takes less disk. Add more at any time.</p></div>
+
+      <h2 id="add">Adding a region</h2>
+      <p>In <span class="ui">Add a region</span>, search a country or region by name, or open the tree. Selecting
+        one outlines it on the coverage map and shows what it costs before you download:</p>
+      <ul>
+        <li><b>Disk when done</b>, and the <b>peak</b> extra space needed while it is processed;</li>
+        <li><b>Download</b> time at the speed measured so far, and <b>Processing</b> time;</li>
+        <li>whether it fits, leaving the safety margin free. A region that does not fit cannot be added.</li>
+      </ul>
+      <p><span class="ui">Download</span> starts it. The catalogue comes from Geofabrik;
+        <span class="ui">refresh</span> reloads it.</p>
+
+      <h2 id="your-regions">Your regions</h2>
+      <p>Each card shows the region's state, the date of its data and what removing it would free.</p>
+      <table>
+        <thead><tr><th>State</th><th>Meaning and actions</th></tr></thead>
+        <tbody>
+          <tr><td><b>Ready</b></td><td>In use. <span class="ui">Update</span> appears when Geofabrik has newer data; the
+            current data stays in use until the update is ready. <span class="ui">Remove</span> deletes it (elevation
+            tiles shared with another region are kept).</td></tr>
+          <tr><td><b>Downloading</b></td><td><span class="ui">Pause</span> or <span class="ui">Cancel</span>.</td></tr>
+          <tr><td><b>Paused</b></td><td><span class="ui">Resume</span> carries on where it stopped.</td></tr>
+          <tr><td><b>Queued</b>, <b>Waiting to process</b></td><td>Waiting for another region ahead of it.
+            <span class="ui">Remove from queue</span> drops it.</td></tr>
+          <tr><td><b>Processing</b></td><td>Filtering, importing and indexing, with progress.</td></tr>
+          <tr><td><b>Failed</b></td><td>Says whether the download or the processing failed.
+            <span class="ui">Retry</span> (a download resumes from what it had) or <span class="ui">Discard</span>.</td></tr>
+          <tr><td><b>Needs rebuilding</b></td><td>This version of PrintPatch stores map data differently: download the
+            region again.</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="disk">Disk</h2>
+      <p>The bar shows PrintPatch's data and the free space: map data (OSM), elevation tiles (DEM), the cache,
+        exported files, temporary files, and the space reserved by running and queued jobs at their peak. From the
+        legend you can:</p>
+      <ul>
+        <li><b>delete unused DEM tiles</b>, left by regions you removed;</li>
+        <li><b>clear the cache</b> of previews and built models: they are computed again when next needed;</li>
+        <li><b>delete exports</b>: the server's copies of generated files (yours are not affected). They are deleted
+          after a week anyway.</li>
+      </ul>
+      <p>The <b>safety margin</b> is the free space PrintPatch always leaves: a new region is refused if it would go
+        below it. Change it in the notice under the bar.</p>
+
+      <h2 id="coverage">Coverage map</h2>
+      <p>Your regions coloured by state (ready, downloading, processing, queued or paused, failed), and the region
+        selected to add, dashed. Clicking a region scrolls to its card.</p>
+    </main>
+  </div>
+</body>
+</html>

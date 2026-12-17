@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Overview · PrintPatch 3D manual</title>
+  <script src="manual.js"></script>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="manual.css" />
+</head>
+<body>
+  <header class="topbar manual-top">
+    <a class="brand" href="index.html">
+      <span class="logo" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 17l6-4 4 3 8-6"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg></span>
+      <span class="brand-name">PrintPatch 3D · Manual</span>
+    </a>
+    <a class="back" href="/">← Back to the app</a>
+  </header>
+  <div class="manual-layout">
+    <nav class="manual-nav" id="manual-nav" aria-label="Manual"></nav>
+    <main class="manual-main">
+      <h1>PrintPatch 3D</h1>
+      <p class="lead">PrintPatch 3D turns a patch of the map into a 3D model you can print: the ground from
+        elevation data, with buildings, roads, railways, water, walls and land cover from OpenStreetMap.</p>
+
+      <figure>
+        <img src="img/overview.png" alt="The PrintPatch 3D map screen: a patch drawn over London, with the sidebar steps on the right" />
+        <figcaption>The map screen: the patch on the map, the steps on the right, the export at the bottom.</figcaption>
+      </figure>
+
+      <h2 id="quick-start">Quick start</h2>
+      <ol>
+        <li><b>Add a region.</b> On the first start PrintPatch opens the <a href="regions.html">Regions</a> page.
+          Pick the smallest region that covers the places you want to print and download it. Map data and
+          terrain stay on this computer.</li>
+        <li><b>Select an area.</b> Back on <span class="ui">Map</span>, search a place, then choose
+          <span class="ui">Draw patch</span> (<kbd>R</kbd>) and drag a rectangle, or hold <kbd>Shift</kbd> and drag.
+          See <a href="map.html#area">Area</a>.</li>
+        <li><b>Choose a profile.</b> A profile is a complete set of model settings. <b>Default</b> suits most
+          places; the others are starting points for terrain, coasts, flat maps, racetracks and resin printers.
+          See <a href="map.html#model">Model</a>.</li>
+        <li><b>Set the print size.</b> Type a scale, or the width or height you want on the bed. The line below
+          tells whether it fits your printer. See <a href="map.html#print-size">Print size</a>.</li>
+        <li><b>Preview.</b> <span class="ui">Preview on map</span> reads the data and shows what will be built, with
+          counts and notes. Switch to <span class="ui">3D</span> for an approximate model. See
+          <a href="map.html#preview">Preview</a>.</li>
+        <li><b>Generate &amp; download</b> in 3MF, STL or OBJ, then open the file in your slicer. See
+          <a href="map.html#generate">Generate &amp; download</a> and <a href="printing.html">Files &amp; printing</a>.</li>
+      </ol>
+
+      <h2 id="ideas">Ideas used throughout</h2>
+
+      <h3 id="place-and-print">The place and the print: metres and millimetres</h3>
+      <p>Every setting belongs to one of two kinds, and its unit says which.</p>
+      <ul>
+        <li><span class="unit-m">The place, in metres (m)</span>: what is included, and real-world sizes used where
+          the map does not record one, such as the width of a road without a width tag or the height of a building
+          without a height. They describe the world, so they do not depend on the scale.</li>
+        <li><span class="unit-mm">The print, in millimetres (mm)</span>: things that exist only on the model, such
+          as the base thickness, how deep roads are recessed, label size, tile joints. A profile in mm looks the same
+          at every scale.</li>
+      </ul>
+      <p>The settings dialog shows each metre value at its printed size, and warns when something prints thinner than
+        your printer can make. Vertical exaggeration is a plain number: 2 doubles the heights.</p>
+
+      <h3 id="patches-and-profiles">Patches and profiles</h3>
+      <table>
+        <thead><tr><th></th><th>Holds</th><th>Kept</th></tr></thead>
+        <tbody>
+          <tr><td><b>Patch</b></td><td>The area (centre, size, rotation, shape), its printed title, scale and detail.</td>
+            <td>Saved on the PrintPatch server; export and import as JSON from the <span class="ui">⋯</span> menu.</td></tr>
+          <tr><td><b>Profile</b></td><td>Every model setting: what to include, real-world fallbacks, print sizes,
+            printer, base, labels, tiles, output.</td>
+            <td>Built-in profiles are read-only. Your own are saved on the server; export and import as JSON.</td></tr>
+        </tbody>
+      </table>
+      <p>Editing a setting changes a working copy of the profile: the change applies to the next preview and export
+        straight away, and the profile shows <span class="ui">(edited)</span> until you save it or revert.</p>
+
+      <h3 id="scale-and-detail">Scale and detail</h3>
+      <p>The scale is the patch's own: 1:5 000 prints 1 km as 200 mm. New patches start at the profile's
+        <a href="settings.html#set-scale-default_denominator">default scale</a>.
+        <b>Detail</b> (High, Medium, Low) sets how fine the terrain grid is and how much features are simplified.
+        It follows the scale (High up to 1:10 000, Medium up to 1:25 000, Low beyond) until you choose one by hand.</p>
+
+      <h3 id="approximate-and-exact">Approximate and exact models</h3>
+      <p>The <b>approximate</b> 3D model is drawn in the browser from the preview data: quick, and most print
+        settings (scale, base, exaggeration, layers, colours) update it live. The <b>exact</b> model is the generated
+        mesh, the same as the downloaded file, shown after <span class="ui">Generate &amp; download</span>.</p>
+
+      <h2 id="where-data-lives">Where things are kept</h2>
+      <ul>
+        <li><b>Map data and terrain</b>: the regions you downloaded, on the PrintPatch server's disk. See
+          <a href="regions.html#disk">Disk</a>.</li>
+        <li><b>Saved patches and profiles</b>: on the server, so every browser that opens PrintPatch sees them.</li>
+        <li><b>Theme, list order, a job still running</b>: in this browser.</li>
+        <li><b>Generated files</b>: downloaded to your computer. The server keeps a copy for a week (or until you
+          delete exports on the Regions page) so <span class="ui">Download again</span> and other formats are quick.</li>
+      </ul>
+
+      <h2 id="credits">Data and credits</h2>
+      <p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors; elevation from the
+        <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen Terrain Tiles</a>.
+        A model printed from this data should credit it when you share it. See
+        <a href="credits.html">License &amp; credits</a>.</p>
+    </main>
+  </div>
+</body>
+</html>

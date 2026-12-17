@@ -1,0 +1,102 @@
+/* The manual: the app's tokens and base styles (style.css) plus these. */
+html, body { height: auto; }
+body { font-size: 15px; line-height: 1.6; }
+
+.manual-top { position: sticky; top: 0; z-index: 5; }
+.manual-top .brand { text-decoration: none; color: inherit; }
+.manual-top .back { font-weight: 600; font-size: 13px; }
+
+.manual-layout {
+  display: grid; grid-template-columns: 250px minmax(0, 1fr);
+  max-width: 1180px; margin: 0 auto; gap: 40px; padding: 0 24px;
+}
+.manual-nav {
+  position: sticky; top: 52px; align-self: start; max-height: calc(100vh - 52px);
+  overflow-y: auto; padding: 28px 0 40px; font-size: 13.5px;
+}
+.manual-nav a { display: block; color: var(--text-2); text-decoration: none; padding: 3px 10px; border-radius: 6px; }
+.manual-nav a:hover { background: var(--surface); color: var(--text); }
+.manual-nav a.page { font-weight: 600; margin-top: 6px; }
+.manual-nav a[aria-current="page"] { background: var(--surface); color: var(--text); box-shadow: inset 3px 0 0 var(--accent); }
+.manual-nav ul { list-style: none; margin: 2px 0 8px; padding: 0 0 0 12px; }
+.manual-nav ul ul { padding-left: 12px; font-size: 12.5px; }
+
+.manual-main { padding: 28px 0 80px; max-width: 800px; }
+.manual-main h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; }
+.manual-main .lead { font-size: 17px; color: var(--text-2); margin-top: 0; }
+.manual-main h2 {
+  font-size: 22px; margin: 44px 0 10px; padding-top: 10px;
+  border-top: 1px solid var(--border); scroll-margin-top: 64px;
+}
+.manual-main h3 { font-size: 17px; margin: 28px 0 6px; scroll-margin-top: 64px; }
+.manual-main h4 { font-size: 15px; margin: 20px 0 4px; }
+.manual-main p, .manual-main li { color: var(--text-2); }
+.manual-main strong, .manual-main b { color: var(--text); }
+.manual-main code {
+  font: 500 0.88em ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 0 4px;
+}
+.manual-main kbd { font-size: 12px; }
+.manual-main ol li, .manual-main ul li { margin: 4px 0; }
+.manual-main table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; }
+.manual-main th, .manual-main td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.manual-main th { color: var(--muted); font-weight: 600; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.03em; }
+
+.manual-main figure { margin: 18px 0 22px; }
+.manual-main figure img {
+  display: block; max-width: 100%; height: auto; border-radius: var(--radius);
+  border: 1px solid var(--border); box-shadow: 0 4px 18px rgba(20, 24, 33, 0.08);
+}
+.manual-main figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+.note, .tip {
+  border-left: 3px solid var(--mm); background: var(--surface); border-radius: 0 8px 8px 0;
+  padding: 10px 14px; margin: 14px 0;
+}
+.tip { border-left-color: var(--ok); }
+.note p, .tip p { margin: 4px 0; }
+.ui { font-weight: 600; color: var(--text); white-space: nowrap; }
+.unit-m { color: var(--accent); font-weight: 600; }
+.unit-mm { color: var(--mm); font-weight: 600; }
+.next-page { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--border); font-weight: 600; }
+
+/* ── Settings reference (settings-ref.js) ───────────── */
+.ref-status { color: var(--muted); font-style: italic; }
+.ref-section .section-notes { margin-bottom: 10px; }
+.ref-section .section-notes:empty::before {
+  content: "No notes for this section yet."; color: var(--err); font-style: italic;
+}
+.ref-tag { font: 600 11px var(--font); text-transform: uppercase; letter-spacing: 0.05em; margin-left: 8px; vertical-align: middle; }
+.ref-group { font-size: 13px !important; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 26px 0 4px !important; }
+.setting { border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 14px; margin: 8px 0; background: var(--panel); scroll-margin-top: 64px; }
+.setting.sub { margin-left: 22px; }
+.setting:target { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 30%, transparent); }
+.setting-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
+.setting-head h4 { margin: 0; font-size: 15px; }
+.setting-head a.anchor { color: var(--muted); text-decoration: none; font-size: 13px; }
+.setting-head code { margin-left: auto; font-size: 12px; color: var(--muted); }
+.setting p { margin: 4px 0; }
+.setting dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 6px 0 0; font-size: 13.5px; }
+.setting dt { color: var(--muted); }
+.setting dd { margin: 0; color: var(--text-2); }
+.setting .values { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.setting .values span { background: var(--surface); border: 1px solid var(--border); border-radius: 5px; padding: 0 6px; font-size: 12.5px; white-space: nowrap; }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; border: 1px solid var(--border-strong); vertical-align: -1px; }
+
+/* ── Inside the app's manual panel ─────────── */
+html.embedded .manual-top { display: none; }
+html.embedded .manual-layout { grid-template-columns: 1fr; gap: 0; padding: 0 24px; }
+html.embedded .manual-nav {
+  position: sticky; top: 0; z-index: 5; max-height: none; overflow: visible;
+  display: flex; flex-wrap: wrap; gap: 2px 4px; padding: 8px 0;
+  background: var(--bg); border-bottom: 1px solid var(--border);
+}
+html.embedded .manual-nav a.page { margin-top: 0; }
+html.embedded .manual-nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--accent); }
+html.embedded .manual-main { padding-top: 18px; }
+html.embedded .manual-main h2, html.embedded .manual-main h3, html.embedded .setting { scroll-margin-top: 56px; }
+
+@media (max-width: 860px) {
+  .manual-layout { grid-template-columns: 1fr; gap: 0; }
+  .manual-nav { position: static; max-height: none; padding-bottom: 0; }
+}

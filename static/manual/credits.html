@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>License &amp; credits · PrintPatch 3D manual</title>
+  <script src="manual.js"></script>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="manual.css" />
+</head>
+<body>
+  <header class="topbar manual-top">
+    <a class="brand" href="index.html">
+      <span class="logo" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 17l6-4 4 3 8-6"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg></span>
+      <span class="brand-name">PrintPatch 3D · Manual</span>
+    </a>
+    <a class="back" href="/">← Back to the app</a>
+  </header>
+  <div class="manual-layout">
+    <nav class="manual-nav" id="manual-nav" aria-label="Manual"></nav>
+    <main class="manual-main">
+      <h1>License &amp; credits</h1>
+      <p class="lead">PrintPatch 3D is free software under the MIT License. It is built on open data and open
+        source libraries, credited below.</p>
+
+      <h2 id="license">License</h2>
+      <p>Copyright © 2026 Andrea Esuli. PrintPatch 3D is released under the
+        <a href="https://github.com/aesuli/PrintPatch-3D/blob/master/LICENSE">MIT License</a>: you may use, copy,
+        modify and share it, also commercially, as long as the copyright and license notice stay with it. It comes
+        without any warranty.</p>
+      <p>The source code is on <a href="https://github.com/aesuli/PrintPatch-3D">GitHub</a>.</p>
+
+      <h2 id="data">Map and elevation data</h2>
+      <table>
+        <thead><tr><th>Data</th><th>Source</th><th>Terms</th></tr></thead>
+        <tbody>
+          <tr><td><b>Map features</b> (buildings, roads, railways, water, land cover)</td>
+            <td>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, from
+              <a href="https://download.geofabrik.de/">Geofabrik</a> extracts</td>
+            <td><a href="https://opendatacommons.org/licenses/odbl/">Open Database License (ODbL)</a></td></tr>
+          <tr><td><b>Base map</b> under the patch</td>
+            <td>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, standard tiles</td>
+            <td><a href="https://operations.osmfoundation.org/policies/tiles/">OSM tile usage policy</a></td></tr>
+          <tr><td><b>Elevation</b></td>
+            <td><a href="https://github.com/tilezen/joerd">Mapzen Terrain Tiles</a></td>
+            <td>Credit to its <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">source
+              datasets</a></td></tr>
+        </tbody>
+      </table>
+
+      <h3 id="crediting-models">Crediting your models</h3>
+      <p>A model you generate contains this data. When you share or sell a model, its file, or a photo of the print,
+        credit the data, for example:</p>
+      <blockquote>Map data © OpenStreetMap contributors. Elevation: Mapzen Terrain Tiles.</blockquote>
+      <p>The MIT License covers PrintPatch 3D itself, not the data in your models.</p>
+
+      <h2 id="software">Software</h2>
+      <p>Bundled in the browser app:</p>
+      <ul>
+        <li><a href="https://maplibre.org/">MapLibre GL JS</a> 4.7.1, the map:
+          <a href="/vendor/maplibre-gl-4.7.1/LICENSE.txt">BSD-3-Clause</a>.</li>
+        <li><a href="https://threejs.org/">three.js</a> r160, the 3D viewer:
+          <a href="/vendor/three-0.160.0/LICENSE.txt">MIT</a>.</li>
+      </ul>
+      <p>Used by the server:</p>
+      <ul>
+        <li><a href="https://fastapi.tiangolo.com/">FastAPI</a> (MIT), <a href="https://www.uvicorn.org/">Uvicorn</a>
+          (BSD-3-Clause) and <a href="https://docs.pydantic.dev/">Pydantic</a> (MIT): the web server.</li>
+        <li><a href="https://osmcode.org/pyosmium/">pyosmium</a> (BSD-2-Clause) and
+          <a href="https://osmcode.org/osmium-tool/">osmium-tool</a> (GPL-3.0, run as a separate program): reading
+          OpenStreetMap extracts.</li>
+        <li><a href="https://shapely.readthedocs.io/">Shapely</a> (BSD-3-Clause) and
+          <a href="https://networkx.org/">NetworkX</a> (BSD-3-Clause): map geometry.</li>
+        <li><a href="https://trimesh.org/">trimesh</a> (MIT) and
+          <a href="https://github.com/elalish/manifold">Manifold</a> (Apache-2.0): building the 3D models.</li>
+        <li><a href="https://numpy.org/">NumPy</a> and <a href="https://scipy.org/">SciPy</a> (BSD-3-Clause):
+          terrain computations.</li>
+        <li><a href="https://requests.readthedocs.io/">Requests</a> (Apache-2.0): downloads.</li>
+      </ul>
+    </main>
+  </div>
+</body>
+</html>
